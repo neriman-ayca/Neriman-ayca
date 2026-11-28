@@ -1,3 +1,46 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Neriman Ayça’nın yazılım, veri analizi ve proje notları."><title>Ortalama neyi saklar? · Neriman Ayça</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap"><header><a class="brand" href="index.html">Neriman Ayça<i>.</i></a><nav aria-label="Ana menü"><a href="index.html#yazilar">Yazılar</a><a href="index.html#hakkimda">Hakkımda</a></nav></header><main class="entry"><a class="back" href="index.html#yazilar">← Tüm yazılar</a><p class="tag">Veri analizi</p><h1>Ortalama neyi saklar?</h1><p>Beş sayı ve tek bir uç değerle ortalamaya yeniden bakmak.</p><pre><code>puanlar = [40, 45, 50, 55, 60]
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="with data — Yazılım, veri analizi ve proje notları.">
+  <title>Ortalama neyi saklar? · with data</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html">with data<i>.</i></a>
+      <nav aria-label="Ana menü">
+        <a href="index.html#yazilar">Yazılar</a>
+        <a href="index.html#hakkimda">Hakkında</a>
+      </nav>
+    </header>
+    <main class="entry">
+      <a class="back" href="index.html#yazilar">← Tüm yazılar</a>
+      <p class="tag">Veri analizi</p>
+      <h1>Ortalama neyi saklar?</h1>
+      <p>Beş sayı ve tek bir uç değerle ortalamaya yeniden bakmak.</p>
+      <pre><code>puanlar = [40, 45, 50, 55, 60]
 ortalama = sum(puanlar) / len(puanlar)
-print(ortalama)  # 50.0</code></pre><section><h2>Aynı merkezden başla</h2><p>40, 45, 50, 55 ve 60 sayılarının ortalaması 50. Sıralı dizinin ortasındaki sayı da 50. Bu örnekte ortalama ve medyan aynı hikâyeyi anlatıyor.</p></section><section><h2>Bir değeri değiştir</h2><p>En yüksek değer olan 60 yerine 100 yaz. Yeni toplam 290, ortalama 58. Ortadaki sayı hâlâ 50. Tek bir gözlem değişince iki ölçünün birbirinden ayrıldığını görebiliyoruz.</p></section><section><h2>Soruya göre ölçü seç</h2><p>Bir sınıfın toplam puanını öğrenci başına paylaştırmak istiyorsan ortalama işine yarar. Sıralamanın ortasındaki öğrencinin puanını merak ediyorsan medyana bak. İki sonucu yan yana yazmak, veriye soracağın bir sonraki soruyu bulmana yardım eder.</p></section></main><footer><span>Neriman Ayça</span><a href="https://github.com/neriman-ayca">GitHub ↗</a></footer></div></body></html>
+print(ortalama)  # 50.0</code></pre>
+      <section>
+        <h2>Aynı merkezden başla</h2>
+        <p>40, 45, 50, 55 ve 60 sayılarının ortalaması 50. Sıralı dizinin ortasındaki sayı da 50. Bu örnekte ortalama ve medyan aynı hikâyeyi anlatıyor.</p>
+      </section>
+      <section>
+        <h2>Bir değeri değiştir</h2>
+        <p>En yüksek değer olan 60 yerine 100 yaz. Yeni toplam 290, ortalama 58. Ortadaki sayı hâlâ 50. Tek bir gözlem değişince iki ölçünün birbirinden ayrıldığını görebiliyoruz.</p>
+      </section>
+      <section>
+        <h2>Soruya göre ölçü seç</h2>
+        <p>Bir sınıfın toplam puanını öğrenci başına paylaştırmak istiyorsan ortalama işine yarar. Sıralamanın ortasındaki öğrencinin puanını merak ediyorsan medyana bak. İki sonucu yan yana yazmak, veriye soracağın bir sonraki soruyu bulmana yardım eder.</p>
+      </section>
+    </main>
+    <footer>
+      <span>with data</span>
+      <a href="https://github.com/neriman-ayca">GitHub ↗</a>
+    </footer>
+  </div>
+</body>
+</html>
