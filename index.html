@@ -1,1 +1,85 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Neriman Ayça’nın yazılım, veri analizi ve proje notları."><title>Öğrenme defterim · Neriman Ayça</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap"><header><a class="brand" href="index.html">Neriman Ayça<i>.</i></a><nav aria-label="Ana menü"><a href="index.html#yazilar">Yazılar</a><a href="index.html#hakkimda">Hakkımda</a></nav></header><main><section class="hero"><div><span class="eyebrow">Neriman Ayça’nın blogu</span><h1>Öğrenme<br><em>defterim.</em></h1><p>Yazılım öğrenirken bir problemi nasıl çözdüğümü, veride ne fark ettiğimi ve projelerde denediğim fikirleri burada paylaşıyorum.</p></div><a class="book" href="bir-satirdan-fazlasi.html"><small>Öne çıkan yazı / Python</small><strong>Bir satır kod,<br>iki küçük çağrı.</strong><span>Yazıyı oku ↗</span></a></section><section id="yazilar"><div class="bar"><h2>Yazılar</h2><div class="filters" aria-label="Konuya göre filtrele"><button aria-pressed="true">Tümü</button><button aria-pressed="false">Python</button><button aria-pressed="false">Veri analizi</button><button aria-pressed="false">Proje notları</button></div></div><a class="row" data-category="Python" href="bir-satirdan-fazlasi.html"><span class="tag">Python</span><div><h3>Bir satır kod, iki küçük çağrı.</h3><p>Fibonacci üzerinden özyinelemeyi kâğıt üzerinde takip etmek.</p></div><span class="arrow" aria-hidden="true">↗</span></a><a class="row" data-category="Veri analizi" href="ortalama-ne-anlatir.html"><span class="tag">Veri analizi</span><div><h3>Ortalama neyi saklar?</h3><p>Beş sayı ve tek bir uç değerle ortalamaya yeniden bakmak.</p></div><span class="arrow" aria-hidden="true">↗</span></a><a class="row" data-category="Proje notları" href="iki-soruluk-demo.html"><span class="tag">Proje notları</span><div><h3>İki soruluk bir demo kurmak.</h3><p>Bir eğitim uygulamasının fikrini tek bir sınıf örneğiyle anlatmak.</p></div><span class="arrow" aria-hidden="true">↗</span></a></section><section id="hakkimda" class="about"><h2>Hakkımda</h2><p>Merhaba, ben Neriman Ayça. Veri bilimi ve yazılımla ilgileniyorum. Bir konuyu küçük bir örnekle anlatabildiğimde daha iyi anlıyorum. Bu defterde de her yazıya böyle bir örnekle başlıyorum.</p></section></main><script>const buttons=document.querySelectorAll('.filters button');for(const b of buttons)b.onclick=()=>{for(const x of buttons)x.setAttribute('aria-pressed',String(x===b));for(const r of document.querySelectorAll('.row'))r.hidden=b.textContent!=='Tümü'&&r.dataset.category!==b.textContent;};</script><footer><span>Neriman Ayça</span><a href="https://github.com/neriman-ayca">GitHub ↗</a></footer></div></body></html>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Neriman Ayça’nın yazılım, veri analizi ve proje notları."><title>Öğrenme defterim · Neriman Ayça</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap"><header><a class="brand" href="index.html">Neriman Ayça<i>.</i></a><nav aria-label="Ana menü"><a href="index.html#yazilar">Yazılar</a><a href="#gunluk">Günlük</a><a href="index.html#hakkimda">Hakkımda</a></nav></header><main><section class="hero"><div><span class="eyebrow">Neriman Ayça’nın blogu</span><h1>Öğrenme<br><em>defterim.</em></h1><p>Yazılım öğrenirken bir problemi nasıl çözdüğümü, veride ne fark ettiğimi ve projelerde denediğim fikirleri burada paylaşıyorum.</p></div><a class="book" href="bir-satirdan-fazlasi.html"><small>Öne çıkan yazı / Python</small><strong>Bir satır kod,<br>iki küçük çağrı.</strong><span>Yazıyı oku ↗</span></a></section><section id="yazilar"><div class="bar"><h2>Yazılar</h2><div class="filters" aria-label="Konuya göre filtrele"><button aria-pressed="true">Tümü</button><button aria-pressed="false">Python</button><button aria-pressed="false">Veri analizi</button><button aria-pressed="false">Proje notları</button></div></div><a class="row" data-category="Python" href="bir-satirdan-fazlasi.html"><span class="tag">Python</span><div><h3>Bir satır kod, iki küçük çağrı.</h3><p>Fibonacci üzerinden özyinelemeyi kâğıt üzerinde takip etmek.</p></div><span class="arrow" aria-hidden="true">↗</span></a><a class="row" data-category="Veri analizi" href="ortalama-ne-anlatir.html"><span class="tag">Veri analizi</span><div><h3>Ortalama neyi saklar?</h3><p>Beş sayı ve tek bir uç değerle ortalamaya yeniden bakmak.</p></div><span class="arrow" aria-hidden="true">↗</span></a><a class="row" data-category="Proje notları" href="iki-soruluk-demo.html"><span class="tag">Proje notları</span><div><h3>İki soruluk bir demo kurmak.</h3><p>Bir eğitim uygulamasının fikrini tek bir sınıf örneğiyle anlatmak.</p></div><span class="arrow" aria-hidden="true">↗</span></a></section><section id="gunluk" aria-labelledby="journal-title">
+  <div class="bar"><h2 id="journal-title">Günlük</h2><button id="write-note" aria-controls="composer" aria-expanded="false">＋ Kısa not yaz</button></div>
+  <form id="composer" hidden>
+    <label for="note">Bugün defterine ne düşmek istersin?</label>
+    <textarea id="note" maxlength="280" rows="3" required></textarea>
+    <div class="journal-actions"><small id="counter">0 / 280</small><button id="continue-note" disabled>GitHub’da yayımla ↗</button></div>
+    <small>Son adımda GitHub’da “Create” düğmesine bas. Burada yalnızca neriman-ayca hesabının notları görünür.</small>
+  </form>
+  <div id="notes"></div><p id="journal-status" role="status">Notlar yükleniyor…</p>
+  <button id="more-notes" hidden>Daha eski notlar</button><button id="retry-notes" hidden>Tekrar dene</button>
+  <noscript>Günlük notlarını görmek için JavaScript’i etkinleştir.</noscript>
+</section>
+<style>
+#gunluk{margin:3.5rem 0}#gunluk button{font:inherit;color:#86402e}#composer{max-width:640px;margin:1rem 0;padding:1.2rem;background:#f2efe5;border-left:3px solid #a24630}#composer label{display:block;font-family:Georgia,serif;font-size:1.35rem}#note{margin-top:.65rem;resize:vertical;width:100%;border:1px solid #858f83;border-radius:5px;padding:.75rem;background:#faf8f2;font:inherit;color:inherit}.journal-actions{display:flex;align-items:center;justify-content:space-between}#continue-note:disabled{opacity:.45}#notes article{padding:1.1rem 0;border-bottom:1px solid #c5c9bf}#notes time{font:12px monospace;color:#86402e}#notes p{white-space:pre-wrap;overflow-wrap:anywhere;margin:.4rem 0}.journal-actions small,#journal-status,#composer>small{color:#495a57}header{flex-wrap:wrap}
+</style>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const owner = 'neriman-ayca';
+  const repo = owner + '/Neriman-ayca';
+  const prefix = 'Günlük · ';
+  const note = byId('note');
+  const composer = byId('composer');
+  const toggle = byId('write-note');
+  function count() {
+    byId('counter').textContent = note.value.length + ' / 280';
+    byId('continue-note').disabled = !note.value.trim();
+  }
+  try { note.value = localStorage.getItem('ayca.journal.draft') || ''; } catch {}
+  count();
+  note.addEventListener('input', () => {
+    count();
+    try { localStorage.setItem('ayca.journal.draft', note.value); } catch {}
+  });
+  toggle.onclick = () => {
+    composer.hidden = !composer.hidden;
+    toggle.setAttribute('aria-expanded', String(!composer.hidden));
+    if (!composer.hidden) note.focus();
+  };
+  composer.onsubmit = event => {
+    event.preventDefault();
+    const body = note.value.trim();
+    if (!body) return;
+    const url = new URL('https://github.com/' + repo + '/issues/new');
+    url.searchParams.set('title', prefix + body.split(/\s+/).join(' ').slice(0,64));
+    url.searchParams.set('body', body);
+    location.assign(url.href);
+  };
+  let page = 1, loading = false;
+  const feed = byId('notes'), status = byId('journal-status'), more = byId('more-notes'), retry = byId('retry-notes');
+  const seen = new Set();
+  const date = new Intl.DateTimeFormat('tr-TR', {dateStyle:'long',timeStyle:'short',timeZone:'Europe/Istanbul'});
+  function append(item) {
+    if (item.pull_request || item.user?.login !== owner || !item.title.startsWith(prefix) || seen.has(item.id)) return;
+    seen.add(item.id);
+    const entry = document.createElement('article'), time = document.createElement('time'), text = document.createElement('p');
+    time.dateTime = item.created_at;
+    time.textContent = date.format(new Date(item.created_at));
+    text.textContent = item.body?.trim() || item.title.slice(prefix.length);
+    entry.append(time, text);
+    feed.append(entry);
+  }
+  async function load() {
+    if (loading) return;
+    loading = true; retry.hidden = more.hidden = true;
+    status.textContent = 'Notlar yükleniyor…';
+    try {
+      const res = await fetch('https://api.github.com/repos/' + repo + '/issues?creator=' + owner + '&state=open&sort=created&direction=desc&per_page=100&page=' + page);
+      if (!res.ok) throw Error();
+      const items = await res.json();
+      items.forEach(append);
+      more.hidden = !(res.headers.get('Link') || '').includes('rel="next"');
+      page++;
+      status.textContent = seen.size ? '' : more.hidden ? 'Henüz günlük notu yok.' : 'Bu sayfada günlük notu yok.';
+    } catch {
+      status.textContent = 'GitHub’dan notlar şu anda alınamadı.';
+      retry.hidden = false;
+    } finally { loading = false; }
+  }
+  more.onclick = retry.onclick = load;
+  window.addEventListener('pageshow', e => { if(e.persisted) {page=1;seen.clear();feed.replaceChildren();load();} });
+  load();
+})();
+</script>
+<section id="hakkimda" class="about"><h2>Hakkımda</h2><p>Merhaba, ben Neriman Ayça. Veri bilimi ve yazılımla ilgileniyorum. Bir konuyu küçük bir örnekle anlatabildiğimde daha iyi anlıyorum. Bu defterde de her yazıya böyle bir örnekle başlıyorum.</p></section></main><script>const buttons=document.querySelectorAll('.filters button');for(const b of buttons)b.onclick=()=>{for(const x of buttons)x.setAttribute('aria-pressed',String(x===b));for(const r of document.querySelectorAll('.row'))r.hidden=b.textContent!=='Tümü'&&r.dataset.category!==b.textContent;};</script><footer><span>Neriman Ayça</span><a href="https://github.com/neriman-ayca">GitHub ↗</a></footer></div></body></html>
