@@ -30,7 +30,7 @@
   const seen = new Set((Array.isArray(data.seen) ? data.seen : []).filter(x => ids.has(x)));
   const done = new Set((Array.isArray(data.done) ? data.done : []).filter(x => ids.has(x)));
   let start = /^\d{4}-\d{2}-\d{2}$/.test(data.start) ? data.start : today;
-  let pace = [1, 2, 4].includes(data.pace) ? data.pace : 2;
+  let pace = [1, 2, 3, 4].includes(data.pace) ? data.pace : 2;
 
   function save() {
     try {
@@ -69,7 +69,7 @@
     $('progress').value = done.size;
     $('remaining').textContent = done.size === list.length
       ? 'Başlangıç eğitim yolunu tamamladın.'
-      : 'Başlangıç eğitim yolunda ' + (list.length - done.size) + ' ders kaldı.';
+      : 'Eğitim yolunda ' + (list.length - done.size) + ' ders kaldı (toplam ' + list.length + ' ders).';
     $('visited').textContent = seen.size + ' / ' + list.length + ' derse girdin (%' + Math.round((seen.size / list.length) * 100) + '). ' + done.size + ' dersi tamamladın.';
 
     $('courses').replaceChildren();
@@ -145,7 +145,7 @@
     save();
     update();
 
-    const { title, intro, templateLabel, code, output, result, question, choices, answer, why } = x.lesson;
+    const { title, intro, templateLabel, code, output, result, tip, question, choices, answer, why } = x.lesson;
     reader.replaceChildren();
 
     const back = el('a', '← Eğitimlere dön', 'back');
@@ -189,6 +189,12 @@
     }
 
     reader.append(el('h2', 'Sonucu yorumla'), el('p', result));
+
+    if (tip) {
+      const tipBox = el('div', null, 'lesson-tip');
+      tipBox.append(el('strong', 'İpucu: '), document.createTextNode(tip));
+      reader.append(tipBox);
+    }
 
     const form = el('form');
     const fs = el('fieldset');
