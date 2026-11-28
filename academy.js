@@ -53,8 +53,11 @@
     return e;
   }
 
-  function lessonLink(x) {
-    const a = el('a', (done.has(x.id) ? '✓ ' : '') + x.lesson.title, 'lesson-link');
+  function lessonLink(x, showCheck = true) {
+    const isDone = done.has(x.id);
+    const label = (showCheck && isDone ? '✓ ' : '') + x.lesson.title;
+    const a = el('a', label, 'lesson-link');
+    if (isDone) a.classList.add('is-done');
     a.href = url(x.id);
     return a;
   }
@@ -73,15 +76,16 @@
     for (const c of courses) {
       const entries = list.filter(x => x.course === c.name);
       const box = el('section', null, 'course');
-      const ol = el('ol');
-      box.append(
-        el('small', entries.filter(x => done.has(x.id)).length + ' / ' + entries.length + ' tamamlandı', 'count-label'),
+      const top = el('div', null, 'course-top');
+      top.append(
         el('h3', c.name),
-        el('p', c.description)
+        el('small', entries.filter(x => done.has(x.id)).length + ' / ' + entries.length + ' tamamlandı', 'count-label')
       );
+      const ol = el('ol');
+      box.append(top, el('p', c.description));
       entries.forEach(x => {
         const li = el('li');
-        li.append(lessonLink(x));
+        li.append(lessonLink(x, false));
         ol.append(li);
       });
       box.append(ol);
